@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Analytics opt-out — DubaiMesh.com</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<main class="section"><div class="container prose">
+  <h1>Analytics opt-out</h1>
+  <p id="status">Checking browser preference…</p>
+  <p><button class="inf-contact-btn" id="toggle" type="button">Toggle opt-out</button></p>
+  <p><a href="../">Back to DubaiMesh.com</a></p>
+</div></main>
+<script>
+(function(){
+  var K='infinitle_notrack', st=document.getElementById('status'), btn=document.getElementById('toggle');
+  function render(){
+    var off = localStorage.getItem(K)==='1';
+    st.textContent = off ? 'Google Analytics is DISABLED on this browser for DubaiMesh.com.' : 'Google Analytics is currently enabled on this browser.';
+    btn.textContent = off ? 'Re-enable analytics' : 'Disable analytics on this browser';
+  }
+  btn.addEventListener('click', function(){
+    if(localStorage.getItem(K)==='1') localStorage.removeItem(K);
+    else localStorage.setItem(K,'1');
+    render();
+  });
+  if(new URLSearchParams(location.search).get('on')==='1') localStorage.setItem(K,'1');
+  render();
+})();
+</script>
+</body>
+</html>
